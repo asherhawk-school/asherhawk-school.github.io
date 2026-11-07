@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asher's Projects</title>
+<meta name="description" content="All of asherhawk-school's GitHub projects in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-hover: #ffffff;
+    --border: #e3e6ee;
+    --text: #151823;
+    --muted: #616a7d;
+    --accent: #5b5bd6;
+    --accent-soft: #ececfd;
+    --shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 8px 24px rgba(20, 24, 40, .06);
+    --shadow-hover: 0 2px 4px rgba(20, 24, 40, .06), 0 16px 40px rgba(20, 24, 40, .12);
+    --glow: radial-gradient(60% 50% at 50% 0%, rgba(91, 91, 214, .14), transparent 70%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0f16;
+      --surface: #151823;
+      --surface-hover: #1a1e2c;
+      --border: #262b3b;
+      --text: #eef0f6;
+      --muted: #949bb0;
+      --accent: #9b9bff;
+      --accent-soft: #23254a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, .45);
+      --glow: radial-gradient(60% 50% at 50% 0%, rgba(120, 120, 255, .18), transparent 70%);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    background: var(--bg);
+    background-image: var(--glow);
+    background-repeat: no-repeat;
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 64px 20px 48px; }
+
+  header { display: flex; align-items: center; gap: 20px; margin-bottom: 36px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 3px solid var(--surface); box-shadow: var(--shadow);
+    background: var(--accent-soft); flex-shrink: 0;
+  }
+  h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; font-size: 16px; }
+  .sub a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .sub a:hover { text-decoration: underline; }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .search {
+    flex: 1 1 260px; position: relative;
+  }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .search input {
+    width: 100%; padding: 12px 14px 12px 40px; font: inherit; font-size: 15px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  select, .toggle {
+    font: inherit; font-size: 14px; padding: 0 14px; height: 46px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer;
+  }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; user-select: none; }
+  .toggle input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    padding: 20px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+    text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s, background .18s;
+    min-height: 170px;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent); background: var(--surface-hover); }
+  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .name { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 16px; font-weight: 500; margin: 0; word-break: break-word; }
+  .arrow { color: var(--muted); flex-shrink: 0; transition: transform .18s, color .18s; }
+  .card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .desc { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 10px 0 16px; flex: 1; }
+  .desc.empty { font-style: italic; opacity: .7; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .badge {
+    font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.fork { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .meta { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .lang { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .links { margin-left: auto; display: flex; gap: 6px; }
+  .links a {
+    position: relative; z-index: 2;
+    font-size: 12px; font-weight: 600; text-decoration: none;
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); color: var(--text);
+    transition: background .15s, border-color .15s;
+  }
+  .links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  /* whole card is clickable via stretched link */
+  .card .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
+  .card .stretch { text-decoration: none; }
+
+  .empty-state { text-align: center; color: var(--muted); padding: 48px 0; grid-column: 1 / -1; }
+  .skeleton { min-height: 170px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+
+  footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 40px 16px 32px; }
+    header { gap: 14px; }
+    .avatar { width: 56px; height: 56px; }
+    .grid { grid-template-columns: 1fr; }
+    select, .toggle { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" id="avatar" alt="" src="https://github.com/asherhawk-school.png?size=160">
+    <div>
+      <h1>My Projects</h1>
+      <p class="sub"><span id="count">Everything</span> I've built on GitHub · <a id="profile" href="https://github.com/asherhawk-school">@asherhawk-school</a></p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search projects…" autocomplete="off" aria-label="Search projects">
+    </label>
+    <select id="sort" aria-label="Sort projects">
+      <option value="updated">Recently updated</option>
+      <option value="name">Name (A–Z)</option>
+      <option value="stars">Most stars</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="forks"> Show forks</label>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </main>
+
+  <footer>Pulled live from the GitHub API, so new projects show up on their own.</footer>
+</div>
+
+<script>
+  const USER = "asherhawk-school";
+  const SITE_REPO = `${USER}.github.io`.toLowerCase();
+
+  // Used if the GitHub API is unreachable or rate-limited.
+  const FALLBACK = [
+    { name: "graphing-calculator", description: "A graphing calculator that runs in the browser and works offline", language: "JavaScript", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-11-01" },
+    { name: "tracker", description: "How much school is left?", language: "HTML", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-10-01" },
+    { name: "unmatched-ego-checker", description: "Online ranked bragging battles. Can your ego match Dempsey's?", language: "HTML", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-10-01" },
+    { name: "new_tracker", description: "", language: null, has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-09-01" },
+    { name: "stockfish-ttpv-test", description: "1000-game 15+0 test of a one-line Stockfish edit (ttPv pruning)", language: "Shell", has_pages: false, fork: false, stargazers_count: 0, pushed_at: "2026-09-01" },
+    { name: "qwen", description: "", language: null, has_pages: false, fork: false, stargazers_count: 0, pushed_at: "2026-08-01" },
+    { name: "Stockfish", description: "A free and strong UCI chess engine", language: "C++", has_pages: false, fork: true, stargazers_count: 0, pushed_at: "2026-08-01", homepage: "https://stockfishchess.org/" },
+  ].map(r => ({ ...r, html_url: `https://github.com/${USER}/${r.name}` }));
+
+  const LANG_COLORS = {
+    JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Python: "#3572A5",
+    "C++": "#f34b7d", C: "#555555", Shell: "#89e051", Java: "#b07219", Go: "#00ADD8", Rust: "#dea584",
+    Swift: "#F05138", Kotlin: "#A97BFF", Ruby: "#701516", "Jupyter Notebook": "#DA5B0B", Lua: "#000080",
+  };
+
+  const grid = document.getElementById("grid");
+  const q = document.getElementById("q");
+  const sortSel = document.getElementById("sort");
+  const forksBox = document.getElementById("forks");
+  let repos = [];
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pagesUrl = r => `https://${USER}.github.io/${r.name}/`;
+  const prettyName = n => n.replace(/[-_]+/g, " ");
+
+  function timeAgo(iso) {
+    if (!iso) return "";
+    const s = (Date.now() - new Date(iso)) / 1000;
+    const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (const [u, sec] of units) {
+      const v = Math.floor(s / sec);
+      if (v >= 1) return `${v} ${u}${v > 1 ? "s" : ""} ago`;
+    }
+    return "just now";
+  }
+
+  function card(r) {
+    const live = r.has_pages ? pagesUrl(r) : null;
+    const primary = live || r.html_url;
+    const color = LANG_COLORS[r.language] || "var(--muted)";
+    const external = r.homepage && !r.homepage.includes(`${USER}.github.io`) ? r.homepage : null;
+    return `
+      <article class="card">
+        <div class="card-top">
+          <h2 class="name"><a class="stretch" href="${esc(primary)}">${esc(r.name)}</a></h2>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <div class="badges">
+          ${live ? `<span class="badge">Live site</span>` : ""}
+          ${r.fork ? `<span class="badge fork">Fork</span>` : ""}
+        </div>
+        <p class="desc ${r.description ? "" : "empty"}">${esc(r.description || "No description yet.")}</p>
+        <div class="meta">
+          ${r.language ? `<span class="lang"><span class="dot" style="background:${color}"></span>${esc(r.language)}</span>` : ""}
+          ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ""}
+          ${r.pushed_at ? `<span>${timeAgo(r.pushed_at)}</span>` : ""}
+          <span class="links">
+            ${live ? `<a href="${esc(r.html_url)}">Code</a>` : ""}
+            ${external ? `<a href="${esc(external)}">Website</a>` : ""}
+          </span>
+        </div>
+      </article>`;
+  }
+
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    let list = repos.filter(r =>
+      (forksBox.checked || !r.fork) &&
+      (!term || [r.name, prettyName(r.name), r.description, r.language].some(v => v && v.toLowerCase().includes(term)))
+    );
+    const by = sortSel.value;
+    list.sort((a, b) =>
+      by === "name" ? a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) :
+      by === "stars" ? (b.stargazers_count - a.stargazers_count) || new Date(b.pushed_at) - new Date(a.pushed_at) :
+      new Date(b.pushed_at) - new Date(a.pushed_at)
+    );
+    const own = repos.filter(r => !r.fork).length;
+    document.getElementById("count").textContent = `${own} project${own === 1 ? "" : "s"}`;
+    grid.innerHTML = list.length ? list.map(card).join("") : `<p class="empty-state">No projects match “${esc(q.value)}”.</p>`;
+  }
+
+  async function load() {
+    try {
+      const all = [];
+      for (let page = 1; page <= 10; page++) {
+        const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}`, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) throw new Error(res.status);
+        const batch = await res.json();
+        all.push(...batch);
+        if (batch.length < 100) break;
+      }
+      repos = all.filter(r => r.name.toLowerCase() !== SITE_REPO && !r.archived);
+    } catch (e) {
+      console.warn("GitHub API unavailable, using saved list.", e);
+      repos = FALLBACK;
+    }
+    render();
+  }
+
+  q.addEventListener("input", render);
+  sortSel.addEventListener("change", render);
+  forksBox.addEventListener("change", render);
+  document.getElementById("avatar").addEventListener("error", e => { e.target.style.visibility = "hidden"; });
+  load();
+</script>
+</body>
+</html>
