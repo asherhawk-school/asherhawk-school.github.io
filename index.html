@@ -173,15 +173,15 @@
 <script>
   const USER = "asherhawk-school";
   const SITE_REPO = `${USER}.github.io`.toLowerCase();
+  // Repos left off this page. They still exist on GitHub; delete a name here to show it again.
+  const HIDDEN = new Set(["qwen", "stockfish-ttpv-test", "new_tracker"]);
 
   // Used if the GitHub API is unreachable or rate-limited.
   const FALLBACK = [
+    { name: "viewpoint-last-bell", description: "Live countdown to the last bell of Viewpoint's 2026–27 school year", language: "HTML", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-11-08" },
     { name: "graphing-calculator", description: "A graphing calculator that runs in the browser and works offline", language: "JavaScript", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-11-01" },
     { name: "tracker", description: "How much school is left?", language: "HTML", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-10-01" },
     { name: "unmatched-ego-checker", description: "Online ranked bragging battles. Can your ego match Dempsey's?", language: "HTML", has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-10-01" },
-    { name: "new_tracker", description: "", language: null, has_pages: true, fork: false, stargazers_count: 0, pushed_at: "2026-09-01" },
-    { name: "stockfish-ttpv-test", description: "1000-game 15+0 test of a one-line Stockfish edit (ttPv pruning)", language: "Shell", has_pages: false, fork: false, stargazers_count: 0, pushed_at: "2026-09-01" },
-    { name: "qwen", description: "", language: null, has_pages: false, fork: false, stargazers_count: 0, pushed_at: "2026-08-01" },
     { name: "Stockfish", description: "A free and strong UCI chess engine", language: "C++", has_pages: false, fork: true, stargazers_count: 0, pushed_at: "2026-08-01", homepage: "https://stockfishchess.org/" },
   ].map(r => ({ ...r, html_url: `https://github.com/${USER}/${r.name}` }));
 
@@ -267,10 +267,10 @@
         all.push(...batch);
         if (batch.length < 100) break;
       }
-      repos = all.filter(r => r.name.toLowerCase() !== SITE_REPO && !r.archived);
+      repos = all.filter(r => r.name.toLowerCase() !== SITE_REPO && !r.archived && !HIDDEN.has(r.name.toLowerCase()));
     } catch (e) {
       console.warn("GitHub API unavailable, using saved list.", e);
-      repos = FALLBACK;
+      repos = FALLBACK.filter(r => !HIDDEN.has(r.name.toLowerCase()));
     }
     render();
   }
