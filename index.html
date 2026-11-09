@@ -175,6 +175,9 @@
   const SITE_REPO = `${USER}.github.io`.toLowerCase();
   // Repos left off this page. They still exist on GitHub; delete a name here to show it again.
   const HIDDEN = new Set(["qwen", "stockfish-ttpv-test", "new_tracker"]);
+  // Names shown on this page instead of the repo name. The repo and its link stay the same.
+  const LABELS = { tracker: "tracker(legacy)" };
+  const label = r => LABELS[r.name.toLowerCase()] || r.name;
 
   // Used if the GitHub API is unreachable or rate-limited.
   const FALLBACK = [
@@ -220,7 +223,7 @@
     return `
       <article class="card">
         <div class="card-top">
-          <h2 class="name"><a class="stretch" href="${esc(primary)}">${esc(r.name)}</a></h2>
+          <h2 class="name"><a class="stretch" href="${esc(primary)}">${esc(label(r))}</a></h2>
           <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </div>
         <div class="badges">
@@ -244,11 +247,11 @@
     const term = q.value.trim().toLowerCase();
     let list = repos.filter(r =>
       (forksBox.checked || !r.fork) &&
-      (!term || [r.name, prettyName(r.name), r.description, r.language].some(v => v && v.toLowerCase().includes(term)))
+      (!term || [r.name, label(r), prettyName(r.name), r.description, r.language].some(v => v && v.toLowerCase().includes(term)))
     );
     const by = sortSel.value;
     list.sort((a, b) =>
-      by === "name" ? a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) :
+      by === "name" ? label(a).localeCompare(label(b), undefined, { sensitivity: "base" }) :
       by === "stars" ? (b.stargazers_count - a.stargazers_count) || new Date(b.pushed_at) - new Date(a.pushed_at) :
       new Date(b.pushed_at) - new Date(a.pushed_at)
     );
